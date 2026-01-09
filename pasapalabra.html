@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pasapalabra – Entertainment Edition</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .wheel {
+      display: grid;
+      grid-template-columns: repeat(7, 45px);
+      gap: 8px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .letter {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .active { background: #fbc531; color: #000; }
+    .correct { background: #4cd137; }
+    .wrong { background: #e84118; }
+
+    .clue {
+      margin: 20px;
+      font-size: 18px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+      width: 200px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .score {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎡 Pasapalabra – Entertainment</h1>
+
+<div class="wheel" id="wheel"></div>
+
+<div class="clue" id="clue"></div>
+
+<input type="text" id="answer" placeholder="Your answer" />
+<br>
+<button onclick="submitAnswer()">Answer</button>
+<button onclick="pasapalabra()">Pasapalabra</button>
+
+<div class="score" id="score"></div>
+
+<script>
+const questions = [
+  {letter:"A", clue:"With A: Animated", answer:"animated"},
+  {letter:"B", clue:"With B: Blockbuster", answer:"blockbuster"},
+  {letter:"C", clue:"With C: Casting", answer:"casting"},
+  {letter:"D", clue:"With D: Director", answer:"director"},
+  {letter:"E", clue:"With E: Episode", answer:"episode"},
+  {letter:"F", clue:"With F: Franchise", answer:"franchise"},
+  {letter:"G", clue:"With G: Genre", answer:"genre"},
+  {letter:"H", clue:"With H: Hollywood", answer:"hollywood"},
+  {letter:"I", clue:"With I: Indie", answer:"indie"},
+  {letter:"J", clue:"With J: Joker", answer:"joker"},
+  {letter:"K", clue:"With K: Karaoke", answer:"karaoke"},
+  {letter:"L", clue:"With L: Live-action", answer:"live-action"},
+  {letter:"M", clue:"With M: Musical", answer:"musical"},
+  {letter:"N", clue:"With N: Netflix", answer:"netflix"},
+  {letter:"O", clue:"With O: Oscar", answer:"oscar"},
+  {letter:"P", clue:"With P: Premiere", answer:"premiere"},
+  {letter:"Q", clue:"With Q: Quiz show", answer:"quiz show"},
+  {letter:"R", clue:"With R: Reality show", answer:"reality show"},
+  {letter:"S", clue:"With S: Soundtrack", answer:"soundtrack"},
+  {letter:"T", clue:"With T: Trailer", answer:"trailer"},
+  {letter:"U", clue:"With U: Universe", answer:"universe"},
+  {letter:"V", clue:"With V: Villain", answer:"villain"},
+  {letter:"W", clue:"With W: Web series", answer:"web series"},
+  {letter:"X", clue:"With X: X-factor", answer:"x-factor"},
+  {letter:"Y", clue:"With Y: YouTuber", answer:"youtuber"},
+  {letter:"Z", clue:"With Z: Zombie", answer:"zombie"}
+];
+
+let index = 0;
+let correct = 0;
+let wrong = 0;
+
+const wheel = document.getElementById("wheel");
+
+questions.forEach(q => {
+  const div = document.createElement("div");
+  div.className = "letter";
+  div.id = "letter-" + q.letter;
+  div.textContent = q.letter;
+  wheel.appendChild(div);
+});
+
+function showQuestion() {
+  document.querySelectorAll(".letter").forEach(l => l.classList.remove("active"));
+  document.getElementById("letter-" + questions[index].letter).classList.add("active");
+  document.getElementById("clue").textContent = questions[index].clue;
+  document.getElementById("answer").value = "";
+}
+
+function submitAnswer() {
+  const userAnswer = document.getElementById("answer").value.toLowerCase().trim();
+  const q = questions[index];
+  const letterDiv = document.getElementById("letter-" + q.letter);
+
+  if (userAnswer === q.answer) {
+    letterDiv.classList.add("correct");
+    correct++;
+  } else {
+    letterDiv.classList.add("wrong");
+    wrong++;
+  }
+
+  next();
+}
+
+function pasapalabra() {
+  next();
+}
+
+function next() {
+  index++;
+  if (index < questions.length) {
+    showQuestion();
+  } else {
+    document.getElementById("clue").textContent = "Game Over 🎉";
+    document.getElementById("score").textContent =
+      `Correct: ${correct} | Wrong: ${wrong}`;
+  }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
